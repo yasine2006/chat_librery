@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation - AutoLocation</title>
+    <link rel="stylesheet" href="accueil.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="logo-name">
+                <h1>AutoLocation</h1>
+                <span>Réservez votre voiture en ligne</span>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Rechercher un modèle, prix..."/>
+                <button type="submit"><span>🔍</span></button>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="voiture_reservation.html" class="active">Réservation</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="localisation.html">Localisation</a></li>
+                <li><a href="admin_login.html">Admin</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Réservez Votre Voiture</h2>
+
+        <div class="reservation-container">
+            <div class="car-selection">
+                <h3>Choisissez votre véhicule</h3>
+                <div class="car-options">
+                    <div class="car-option" data-model="Dacia Stepway" data-price="300">
+                        <img src="https://cdn.motor1.com/images/mgl/mMxRMr/s1/dacia-sandero-stepway-2023.jpg" alt="Dacia Stepway">
+                        <div class="car-info">
+                            <h4>Dacia Stepway 2025</h4>
+                            <p>Économique • 5 places • Manuel</p>
+                            <p class="price">300 DH/jour</p>
+                            <button class="select-car-btn" onclick="selectCar('Dacia Stepway', 300)">Sélectionner</button>
+                        </div>
+                    </div>
+
+                    <div class="car-option" data-model="Dacia Logan" data-price="350">
+                        <img src="https://tse4.mm.bing.net/th/id/OIP.4w7QhNw3t4kdZNtCFkORtgHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Dacia Logan">
+                        <div class="car-info">
+                            <h4>Dacia Logan 2025</h4>
+                            <p>Familiale • 5 places • Manuel</p>
+                            <p class="price">350 DH/jour</p>
+                            <button class="select-car-btn" onclick="selectCar('Dacia Logan', 350)">Sélectionner</button>
+                        </div>
+                    </div>
+
+                    <div class="car-option" data-model="Clio 5" data-price="250">
+                        <img src="https://img-4.linternaute.com/rp4-HkgdRmV9N9YeB0iEW3xg3nE=/1240x/smart/3ade6a5e0e414104854d3c521ec0e2bc/ccmcms-linternaute/12866343.jpg" alt="Clio 5">
+                        <div class="car-info">
+                            <h4>Renault Clio 5 2025</h4>
+                            <p>Citadine • 5 places • Manuel</p>
+                            <p class="price">250 DH/jour</p>
+                            <button class="select-car-btn" onclick="selectCar('Clio 5', 250)">Sélectionner</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reservation-form-section">
+                <h3>Détails de réservation</h3>
+                <form id="reservationForm" action="/api/reserve" method="post">
+                    <input type="hidden" id="selectedCar" name="selectedCar">
+                    <input type="hidden" id="dailyPrice" name="dailyPrice">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nom">Nom complet :</label>
+                            <input type="text" id="nom" name="nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email :</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Téléphone :</label>
+                            <input type="text" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cin">CIN :</label>
+                            <input type="text" id="cin" name="cin" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dateDebut">Date de début :</label>
+                            <input type="date" id="dateDebut" name="dateDebut" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dateFin">Date de fin :</label>
+                            <input type="date" id="dateFin" name="dateFin" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="lieuPrise">Lieu de prise :</label>
+                            <select id="lieuPrise" name="lieuPrise" required>
+                                <option value="">-- Choisir --</option>
+                                <option value="agence_casablanca">Agence Casablanca</option>
+                                <option value="aeroport_casablanca">Aéroport Casablanca</option>
+                                <option value="domicile_casablanca">Domicile (Casablanca)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="lieuRetour">Lieu de retour :</label>
+                            <select id="lieuRetour" name="lieuRetour" required>
+                                <option value="">-- Choisir --</option>
+                                <option value="agence_casablanca">Agence Casablanca</option>
+                                <option value="aeroport_casablanca">Aéroport Casablanca</option>
+                                <option value="domicile_casablanca">Domicile (Casablanca)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assurance">Type d'assurance :</label>
+                        <select id="assurance" name="assurance" required>
+                            <option value="basique">Assurance basique (incluse)</option>
+                            <option value="complete">Assurance complète (+80 DH/jour)</option>
+                            <option value="tous_risques">Tous risques (+120 DH/jour)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="options">Options supplémentaires :</label>
+                        <div class="options-checkbox">
+                            <label>
+                                <input type="checkbox" name="options[]" value="gps"> GPS (+40 DH/jour)
+                            </label>
+                            <label>
+                                <input type="checkbox" name="options[]" value="siege_bebe"> Siège bébé (+30 DH/jour)
+                            </label>
+                            <label>
+                                <input type="checkbox" name="options[]" value="wifi"> Wi-Fi mobile (+50 DH/jour)
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Demandes spéciales :</label>
+                        <textarea id="message" name="message" rows="3"></textarea>
+                    </div>
+
+                    <div class="reservation-summary">
+                        <h4>Récapitulatif</h4>
+                        <div id="summaryDetails">
+                            <p>Sélectionnez une voiture d'abord</p>
+                        </div>
+                        <div class="total-price">
+                            <strong>Total estimé : <span id="totalPrice">0 DH</span></strong>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="cta-btn" style="width: 100%; margin-top: 20px;">
+                        Confirmer la réservation
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 AutoLocation |
+            <a href="contact.html">Contact</a> |
+            <a href="admin_login.html">Espace Admin</a>
+        </p>
+    </footer>
+
+    <script>
+        let selectedCar = null;
+        let selectedPrice = 0;
+
+        function selectCar(model, price) {
+            selectedCar = model;
+            selectedPrice = price;
+
+            document.getElementById('selectedCar').value = model;
+            document.getElementById('dailyPrice').value = price;
+
+            // Mettre à jour les boutons
+            document.querySelectorAll('.select-car-btn').forEach(btn => {
+                btn.textContent = 'Sélectionner';
+                btn.classList.remove('selected');
+            });
+            event.target.textContent = '✓ Sélectionné';
+            event.target.classList.add('selected');
+
+            updateSummary();
+        }
+
+        function calculateTotal() {
+            let total = selectedPrice || 0;
+
+            // Calculer les jours
+            const startDate = new Date(document.getElementById('dateDebut').value);
+            const endDate = new Date(document.getElementById('dateFin').value);
+            let days = 1;
+
+            if (startDate && endDate && endDate > startDate) {
+                days = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24));
+            }
+
+            total *= days;
+
+            // Ajouter assurance
+            const assurance = document.getElementById('assurance').value;
+            if (assurance === 'complete') total += 80 * days;
+            if (assurance === 'tous_risques') total += 120 * days;
+
+            // Ajouter options
+            document.querySelectorAll('input[name="options[]"]:checked').forEach(option => {
+                if (option.value === 'gps') total += 40 * days;
+                if (option.value === 'siege_bebe') total += 30 * days;
+                if (option.value === 'wifi') total += 50 * days;
+            });
+
+            return {total, days};
+        }
+
+        function updateSummary() {
+            if (!selectedCar) return;
+
+            const {total, days} = calculateTotal();
+
+            document.getElementById('summaryDetails').innerHTML = `
+                <p><strong>Voiture :</strong> ${selectedCar}</p>
+                <p><strong>Durée :</strong> ${days} jour(s)</p>
+                <p><strong>Prix journalier :</strong> ${selectedPrice} DH</p>
+                <p><strong>Assurance :</strong> ${document.getElementById('assurance').options[document.getElementById('assurance').selectedIndex].text}</p>
+            `;
+
+            document.getElementById('totalPrice').textContent = total + ' DH';
+        }
+
+        // Écouter les changements
+        document.getElementById('dateDebut').addEventListener('change', updateSummary);
+        document.getElementById('dateFin').addEventListener('change', updateSummary);
+        document.getElementById('assurance').addEventListener('change', updateSummary);
+        document.querySelectorAll('input[name="options[]"]').forEach(checkbox => {
+            checkbox.addEventListener('change', updateSummary);
+        });
+
+        // Gestion du formulaire
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!selectedCar) {
+                alert('Veuillez sélectionner une voiture');
+                return;
+            }
+
+            // Envoyer les données
+            fetch('/api/reserve', {
+                method: 'POST',
+                body: new FormData(this)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Réservation confirmée ! Numéro de réservation: ' + data.reservation_id);
+                    window.location.href = 'index.html';
+                } else {
+                    alert('Erreur: ' + data.error);
+                }
+            });
+        });
+
+        // Définir les dates min/max
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('dateDebut').min = today;
+        document.getElementById('dateDebut').addEventListener('change', function() {
+            document.getElementById('dateFin').min = this.value;
+        });
+    </script>
+
+    <style>
+        .reservation-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .car-options {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .car-option {
+            background: var(--primary-dark);
+            border-radius: var(--radius-l);
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .car-option:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-5px);
+        }
+
+        .car-option img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .car-info {
+            padding: 20px;
+        }
+
+        .car-info h4 {
+            color: var(--accent-cyan);
+            margin: 0 0 10px 0;
+        }
+
+        .car-info p {
+            margin: 5px 0;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .price {
+            color: var(--accent-violet);
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .select-car-btn {
+            background: var(--accent-violet);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .select-car-btn.selected {
+            background: var(--accent-cyan);
+            color: var(--primary-dark);
+        }
+
+        .select-car-btn:hover {
+            background: var(--accent-cyan);
+            color: var(--primary-dark);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .options-checkbox {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .options-checkbox label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .reservation-summary {
+            background: rgba(0, 196, 255, 0.1);
+            padding: 20px;
+            border-radius: var(--radius-l);
+            margin: 20px 0;
+            border: 1px solid var(--accent-cyan);
+        }
+
+        .total-price {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 900px) {
+            .reservation-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

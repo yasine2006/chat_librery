@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - Location de Voitures</title>
+    <link rel="stylesheet" href="accueil.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+
+            <div class="logo-name">
+                <h1>AutoLocation</h1>
+                <span>Réservez la voiture de vos rêves !</span>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Rechercher un modèle, prix..."/>
+                <button type="submit"><span>🔍</span></button>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Accueil</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="localisation.html">Localisation</a></li>
+                <li><a href="admin_login.html">Admin</a></li>
+                <li><a href="voiture_reservation.html">Réservation</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="cars-gallery">
+            <h2>Nos véhicules disponibles</h2>
+            <div class="gallery-grid">
+                <div class="car-card">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.4w7QhNw3t4kdZNtCFkORtgHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Berline moderne">
+                    <p>dacialogan maroc modeel 2025</p>
+                </div>
+                <div class="car-card">
+                    <img src="https://cdn.motor1.com/images/mgl/mMxRMr/s1/dacia-sandero-stepway-2023.jpg" alt="SUV premium">
+                    <p> dacia sendero maroc modeel 2025</p>
+                </div>
+                <div class="car-card">
+                    <img src="https://img-4.linternaute.com/rp4-HkgdRmV9N9YeB0iEW3xg3nE=/1240x/smart/3ade6a5e0e414104854d3c521ec0e2bc/ccmcms-linternaute/12866343.jpg" alt="Voiture économique">
+                    <p>renault clio 5 maroc modeel 2025</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="intro-section">
+            <h2>Réservez simplement votre voiture !</h2>
+            <p>Découvrez nos modèles, comparez les prix, et profitez d'un service client 24h/24.</p>
+            <a href="contact.html" class="cta-btn">Demander un devis</a>
+        </section>
+
+        <section class="services-section">
+            <h2>Nos Services</h2>
+            <ul>
+                <li>Location de voitures pour toutes durées</li>
+                <li>Voitures récentes et bien entretenues</li>
+                <li>Assistance et dépannage inclus</li>
+                <li>Livraison à domicile ou à l'aéroport</li>
+            </ul>
+        </section>
+
+        <section class="avantages-section">
+            <h2>Pourquoi Nous Choisir ?</h2>
+            <ul>
+                <li>Tarifs transparents et avantageux</li>
+                <li>Large choix de modèles</li>
+                <li>Réservation 100% en ligne</li>
+                <li>Support rapide</li>
+            </ul>
+        </section>
+    </main>
+
+<button id="chatbot-toggle">
+  <img src="logo.png" alt="Logo Chat" />
+</button>
+<div id="chatbot-container" style="display: none;">
+  <div id="chat-header">
+    <img src="logo.png" alt="Logo">
+    <span>Chatbot</span>
+    <button id="close-chatbot">×</button>
+  </div>
+  <div id="chat-messages"></div>
+  <div id="chat-input-bar">
+    <input type="text" id="chat-input" placeholder="Écrivez ici..."  >
+    <button id="voice-input-btn" title="Parler">🎤</button>
+    <button id="voice-output-btn" title="Lire à haute voix">🔊</button>
+    <button id="send-btn" onclick="sendChatMessage()">Envoyer</button>
+  </div>
+</div>
+<!-- الكود Javascript في آخر الصفحة -->
+<script>
+  document.getElementById('chatbot-toggle').onclick = function () {
+    document.getElementById('chatbot-container').style.display = 'flex';
+    this.style.display = 'none';
+  };
+  document.getElementById('close-chatbot').onclick = function () {
+    document.getElementById('chatbot-container').style.display = 'none';
+    document.getElementById('chatbot-toggle').style.display = 'flex';
+  };
+
+</script>
+
+    <footer>
+        <p>&copy; 2025 AutoLocation | <a href="contact.html">Contact</a></p>
+    </footer>
+    <script src="chatbot.js"></script>
+</body>
+</html>

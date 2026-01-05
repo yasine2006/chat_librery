@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Location de Voitures</title>
+    <link rel="stylesheet" href="accueil.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+
+            <div class="logo-name">
+                <h1>AutoLocation</h1>
+                <span>Pour toute question ou demande de location</span>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Rechercher un modèle, prix..."/>
+                <button type="submit"><span>🔍</span></button>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <li><a href="localisation.html">Localisation</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Formulaire d'Inscription</h2>
+        <form action="/api/contact" method="post">
+            <label for="nom">Nom :</label>
+            <input type="text" id="nom" name="nom" required>
+            <label for="email">Email :</label>
+            <input type="email" id="email" name="email" required>
+            <label for="phone">Téléphone :</label>
+            <input type="text" id="phone" name="phone" required>
+            <label for="modele">Modèle souhaité :</label>
+            <select id="modele" name="modele" required>
+                <option value="">--Choisir--</option>
+                <option value="Peugeot 208"> Dacia stepwey</option>
+                <option value="Dacia Logan">Dacia Logan</option>
+                <option value="Kia Picanto">clio 5</option>
+            </select>
+            <label for="date">Date de début :</label>
+            <input type="date" id="date" name="date" required>
+            <label for="duree">Durée (en jours) :</label>
+            <input type="number" id="duree" name="duree" min="1" required>
+            <label for="message">Message :</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+            <input type="submit" value="S'inscrire">
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 AutoLocation | <a href="contact.html">Contact</a></p>
+    </footer>
+</body>
+</html>

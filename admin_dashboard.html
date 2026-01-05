@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - AutoLocation</title>
+    <link rel="stylesheet" href="accueil.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="logo-name">
+                <h1>AutoLocation Admin</h1>
+                <span id="adminWelcome">Chargement...</span>
+            </div>
+            <div class="admin-header-controls">
+                <button onclick="refreshData()" class="admin-btn">
+                    <i class="fas fa-sync-alt"></i> Actualiser
+                </button>
+                <button onclick="logout()" class="admin-btn logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </button>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#dashboard" onclick="showSection('dashboard')" class="active">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a></li>
+                <li><a href="#reservations" onclick="showSection('reservations')">
+                    <i class="fas fa-calendar-check"></i> Réservations
+                </a></li>
+                <li><a href="#clients" onclick="showSection('clients')">
+                    <i class="fas fa-users"></i> Clients
+                </a></li>
+                <li><a href="#voitures" onclick="showSection('voitures')">
+                    <i class="fas fa-car"></i> Véhicules
+                </a></li>
+                <li><a href="#stats" onclick="showSection('stats')">
+                    <i class="fas fa-chart-bar"></i> Statistiques
+                </a></li>
+                <li><a href="index.html" class="return-site">
+                    <i class="fas fa-external-link-alt"></i> Site Public
+                </a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="adminMain">
+        <!-- Section Dashboard -->
+        <section id="dashboard" class="admin-section active">
+            <h2><i class="fas fa-tachometer-alt"></i> Tableau de Bord</h2>
+
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalReservations">0</h3>
+                        <p>Réservations totales</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalClients">0</h3>
+                        <p>Clients inscrits</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalVoitures">3</h3>
+                        <p>Véhicules disponibles</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalRevenue">0 DH</h3>
+                        <p>Revenu total</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>Réservations récentes</h3>
+                    <div class="table-container">
+                        <table id="recentReservations">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Client</th>
+                                    <th>Voiture</th>
+                                    <th>Date</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Rempli par JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Voitures les plus populaires</h3>
+                    <div id="popularCarsChart">
+                        <!-- Graphique simple -->
+                        <div class="chart-bar" data-car="Dacia Stepway" data-percent="45">
+                            <span class="chart-label">Dacia Stepway</span>
+                            <div class="chart-bar-fill"></div>
+                            <span class="chart-percent">45%</span>
+                        </div>
+                        <div class="chart-bar" data-car="Clio 5" data-percent="35">
+                            <span class="chart-label">Clio 5</span>
+                            <div class="chart-bar-fill"></div>
+                            <span class="chart-percent">35%</span>
+                        </div>
+                        <div class="chart-bar" data-car="Dacia Logan" data-percent="20">
+                            <span class="chart-label">Dacia Logan</span>
+                            <div class="chart-bar-fill"></div>
+                            <span class="chart-percent">20%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Réservations -->
+        <section id="reservations" class="admin-section">
+            <h2><i class="fas fa-calendar-check"></i> Gestion des Réservations</h2>
+
+            <div class="section-controls">
+                <button class="admin-btn" onclick="addReservation()">
+                    <i class="fas fa-plus"></i> Nouvelle réservation
+                </button>
+                <div class="filter-controls">
+                    <select id="filterStatus" onchange="filterReservations()">
+                        <option value="all">Tous les statuts</option>
+                        <option value="pending">En attente</option>
+                        <option value="confirmed">Confirmée</option>
+                        <option value="active">Active</option>
+                        <option value="completed">Terminée</option>
+                        <option value="cancelled">Annulée</option>
+                    </select>
+                    <input type="date" id="filterDate" onchange="filterReservations()" placeholder="Filtrer par date">
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="reservationsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Client</th>
+                            <th>Voiture</th>
+                            <th>Début</th>
+                            <th>Fin</th>
+                            <th>Prix</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Rempli par JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section Clients -->
+        <section id="clients" class="admin-section">
+            <h2><i class="fas fa-users"></i> Gestion des Clients</h2>
+
+            <div class="section-controls">
+                <button class="admin-btn" onclick="addClient()">
+                    <i class="fas fa-user-plus"></i> Ajouter client
+                </button>
+                <div class="search-control">
+                    <input type="text" id="searchClient" placeholder="Rechercher client..."
+                           onkeyup="searchClients()">
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="clientsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nom</th>
+                            <th>Email</th>
+                            <th>Téléphone</th>
+                            <th>Réservations</th>
+                            <th>Inscription</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Rempli par JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section Véhicules -->
+        <section id="voitures" class="admin-section">
+            <h2><i class="fas fa-car"></i> Gestion du Parc Auto</h2>
+
+            <div class="section-controls">
+                <button class="admin-btn" onclick="addVoiture()">
+                    <i class="fas fa-car-side"></i> Ajouter véhicule
+                </button>
+            </div>
+
+            <div class="cars-grid">
+                <!-- Véhicules ajoutés dynamiquement -->
+            </div>
+
+            <div class="voiture-stats">
+                <h3>Disponibilité des véhicules</h3>
+                <div class="availability-chart">
+                    <!-- Graphique de disponibilité -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Statistiques -->
+        <section id="stats" class="admin-section">
+            <h2><i class="fas fa-chart-bar"></i> Statistiques et Rapports</h2>
+
+            <div class="stats-grid">
+                <div class="stats-card">
+                    <h3>Revenus mensuels</h3>
+                    <canvas id="revenueChart" width="400" height="200"></canvas>
+                </div>
+
+                <div class="stats-card">
+                    <h3>Réservations par mois</h3>
+                    <canvas id="reservationsChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+
+            <div class="export-controls">
+                <button class="admin-btn" onclick="exportData('csv')">
+                    <i class="fas fa-file-csv"></i> Exporter CSV
+                </button>
+                <button class="admin-btn" onclick="exportData('pdf')">
+                    <i class="fas fa-file-pdf"></i> Exporter PDF
+                </button>
+                <button class="admin-btn" onclick="generateReport()">
+                    <i class="fas fa-file-alt"></i> Générer rapport
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 AutoLocation | Dashboard Admin |
+            <span id="lastUpdate">Dernière mise à jour: --:--:--</span>
+        </p>
+    </footer>
+
+    <!-- Modals -->
+    <div id="modalOverlay" class="modal-overlay" onclick="closeModal()"></div>
+
+    <div id="editReservationModal" class="modal">
+        <div class="modal-header">
+            <h3>Modifier Réservation</h3>
+            <button onclick="closeModal()" class="close-modal">&times;</button>
+        </div>
+        <div class="modal-content">
+            <!-- Contenu du modal -->
+        </div>
+    </div>
+
+    <!-- Au début du fichier admin_dashboard.html, juste après <body> -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Vérifier la connexion immédiatement
+    checkAdminAuth();
+
+    async function checkAdminAuth() {
+        try {
+            const response = await fetch('/admin/check', {
+                credentials: 'include'
+            });
+            const data = await response.json();
+
+            if (!data.success) {
+                // Non connecté, rediriger vers la page de login
+                window.location.href = 'admin_login.html';
+                return;
+            }
+
+            // Charger les données du dashboard
+            loadDashboardData();
+
+        } catch (error) {
+            console.error('Erreur vérification auth:', error);
+            window.location.href = 'admin_login.html';
+        }
+    }
+
+    async function loadDashboardData() {
+        try {
+            // Charger les statistiques
+            const statsResponse = await fetch('/admin/dashboard/stats', {
+                credentials: 'include'
+            });
+            const statsData = await statsResponse.json();
+
+            if (statsData.success) {
+                // Mettre à jour l'interface
+                document.getElementById('totalReservations').textContent = statsData.stats.total_reservations;
+                document.getElementById('totalClients').textContent = statsData.stats.total_users;
+                document.getElementById('totalVoitures').textContent = statsData.stats.total_vehicles;
+                document.getElementById('totalRevenue').textContent = statsData.stats.total_revenue.toFixed(2) + ' DH';
+            }
+
+            // Charger les réservations
+            await loadReservations();
+
+            // Charger les utilisateurs
+            await loadUsers();
+
+            // Charger les véhicules
+            await loadVehicules();
+
+        } catch (error) {
+            console.error('Erreur chargement données:', error);
+        }
+    }
+
+    // Fonction de déconnexion
+    window.logout = async function() {
+        try {
+            await fetch('/admin/logout', {
+                credentials: 'include'
+            });
+            window.location.href = 'admin_login.html';
+        } catch (error) {
+            console.error('Erreur déconnexion:', error);
+        }
+    };
+
+    async function loadReservations() {
+        const response = await fetch('/admin/reservations', { credentials: 'include' });
+        const data = await response.json();
+        if (data.success) {
+            const tableBody = document.getElementById('reservationsTable').getElementsByTagName('tbody')[0];
+            tableBody.innerHTML = '';
+            data.reservations.forEach(res => {
+                const row = tableBody.insertRow();
+                row.innerHTML = `
+                    <td>${res.id}</td>
+                    <td>${res.nom}</td>
+                    <td>${res.vehicule}</td>
+                    <td>${res.date_debut}</td>
+                    <td>${res.date_fin}</td>
+                    <td>${res.prix_total}</td>
+                    <td><span class="status-badge ${res.statut}">${res.statut}</span></td>
+                    <td class="action-buttons">
+                        <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                        <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+            });
+        }
+    }
+
+    async function loadUsers() {
+        const response = await fetch('/admin/users', { credentials: 'include' });
+        const data = await response.json();
+        if (data.success) {
+            const tableBody = document.getElementById('clientsTable').getElementsByTagName('tbody')[0];
+            tableBody.innerHTML = '';
+            data.users.forEach(user => {
+                const row = tableBody.insertRow();
+                row.innerHTML = `
+                    <td>${user.id}</td>
+                    <td>${user.nom}</td>
+                    <td>${user.email}</td>
+                    <td>${user.phone}</td>
+                    <td>0</td>
+                    <td>${user.created_at}</td>
+                    <td class="action-buttons">
+                        <button class="action-btn view"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn contact"><i class="fas fa-envelope"></i></button>
+                    </td>
+                `;
+            });
+        }
+    }
+
+    async function loadVehicules() {
+        const response = await fetch('/admin/vehicules', { credentials: 'include' });
+        const data = await response.json();
+        if (data.success) {
+            const grid = document.querySelector('.cars-grid');
+            grid.innerHTML = '';
+            data.vehicules.forEach(v => {
+                const card = document.createElement('div');
+                card.className = 'car-admin-card';
+                card.innerHTML = `
+                    <div class="car-admin-image">
+                        <img src="${v.image_url}" alt="${v.modele}">
+                        <span class="car-status ${v.disponible ? 'available' : 'reserved'}">${v.disponible ? 'Disponible' : 'Réservé'}</span>
+                    </div>
+                    <div class="car-admin-info">
+                        <h4>${v.marque} ${v.modele}</h4>
+                        <p><i class="fas fa-calendar-alt"></i> Année: ${v.annee}</p>
+                        <p><i class="fas fa-tag"></i> Prix: ${v.prix_jour} DH/jour</p>
+                    </div>
+                    <div class="car-admin-actions">
+                        <button class="admin-btn small">Modifier</button>
+                        <button class="admin-btn small logout-btn">Supprimer</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+    }
+});
+</script>
+
+    <style>
+        /* Styles spécifiques pour l'admin */
+        .admin-header-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .admin-btn {
+            background: var(--accent-violet);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .admin-btn:hover {
+            background: var(--accent-cyan);
+            color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .logout-btn {
+            background: #e74c3c;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+
+        .admin-section {
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-dark), #1a2238);
+            border-radius: var(--radius-l);
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid rgba(0, 196, 255, 0.2);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-tech);
+            border-color: var(--accent-cyan);
+        }
+
+        .stat-icon {
+            background: rgba(0, 196, 255, 0.1);
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--accent-cyan);
+        }
+
+        .stat-content h3 {
+            font-size: 2em;
+            margin: 0;
+            color: var(--accent-cyan);
+        }
+
+        .stat-content p {
+            margin: 5px 0 0 0;
+            opacity: 0.8;
+            font-size: 0.9em;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .dashboard-card {
+            background: var(--primary-dark);
+            padding: 25px;
+            border-radius: var(--radius-l);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .dashboard-card h3 {
+            color: var(--accent-violet);
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(0, 196, 255, 0.1);
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-badge.pending {
+            background: rgba(241, 196, 15, 0.2);
+            color: #f1c40f;
+            border: 1px solid #f1c40f;
+        }
+
+        .status-badge.confirmed {
+            background: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+            border: 1px solid #2ecc71;
+        }
+
+        .status-badge.active {
+            background: rgba(52, 152, 219, 0.2);
+            color: #3498db;
+            border: 1px solid #3498db;
+        }
+
+        .status-badge.completed {
+            background: rgba(155, 89, 182, 0.2);
+            color: #9b59b6;
+            border: 1px solid #9b59b6;
+        }
+
+        .status-badge.cancelled {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+            border: 1px solid #e74c3c;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .action-btn.edit {
+            background: rgba(52, 152, 219, 0.2);
+            color: #3498db;
+        }
+
+        .action-btn.delete {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+        }
+
+        .action-btn.view {
+            background: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+        }
+
+        .action-btn.contact {
+            background: rgba(155, 89, 182, 0.2);
+            color: #9b59b6;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .section-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-controls, .search-control {
+            display: flex;
+            gap: 10px;
+        }
+
+        .filter-controls select,
+        .filter-controls input,
+        .search-control input {
+            background: var(--primary-dark);
+            border: 1px solid var(--accent-violet);
+            color: var(--text-main);
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .car-admin-card {
+            background: var(--primary-dark);
+            border-radius: var(--radius-l);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .car-admin-image {
+            position: relative;
+        }
+
+        .car-admin-image img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .car-status {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .car-status.available {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .car-status.reserved {
+            background: #f39c12;
+            color: white;
+        }
+
+        .car-admin-info {
+            padding: 15px;
+        }
+
+        .car-admin-info h4 {
+            margin: 0 0 10px 0;
+            color: var(--accent-cyan);
+        }
+
+        .car-admin-info p {
+            margin: 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9em;
+        }
+
+        .car-admin-actions {
+            padding: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .admin-btn.small {
+            padding: 6px 12px;
+            font-size: 0.9em;
+        }
+
+        .chart-bar {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chart-label {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .chart-bar-fill {
+            flex: 2;
+            height: 20px;
+            background: linear-gradient(90deg, var(--accent-violet), var(--accent-cyan));
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+
+        .chart-percent {
+            min-width: 40px;
+            text-align: right;
+            font-weight: bold;
+            color: var(--accent-cyan);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .stats-card {
+            background: var(--primary-dark);
+            padding: 25px;
+            border-radius: var(--radius-l);
+        }
+
+        .export-controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--primary-dark);
+            color: var(--text-main);
+            padding: 15px 20px;
+            border-radius: var(--radius-l);
+            border-left: 4px solid var(--accent-cyan);
+            box-shadow: var(--shadow-tech);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s;
+        }
+
+        .notification.success {
+            border-left-color: #2ecc71;
+        }
+
+        .notification.error {
+            border-left-color: #e74c3c;
+        }
+
+        .notification.info {
+            border-left-color: var(--accent-cyan);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .fade-out {
+            animation: fadeOut 0.5s forwards;
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; transform: translateX(100%); }
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9998;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--primary-dark);
+            padding: 30px;
+            border-radius: var(--radius-l);
+            z-index: 9999;
+            min-width: 400px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.5em;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .return-site {
+            background: rgba(46, 204, 113, 0.1);
+            border-radius: 5px;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-header-controls {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .admin-btn {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .modal {
+                min-width: 90%;
+                padding: 20px;
+            }
+
+            .section-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</body>
+</html>
